@@ -1,7 +1,8 @@
- <H3>ENTER YOUR NAME</H3>
-<H3>ENTER YOUR REGISTER NO.</H3>
-<H3>EX. NO.8</H3>
-<H3>DATE:</H3>
+ <H3>NAME : Sudharsana Kumar S R </H3>
+<H3>REGISTER NO. : 212223240162 </H3>
+<H3>EX. NO. : 10</H3>
+<H3>DATE : 11/12/2026 </H3>
+
 <H1 ALIGN =CENTER>Implementation of Speech Recognition</H1>
 <H3>Aim:</H3> 
  To implement the conversion of live speech to text.<BR>
@@ -22,9 +23,33 @@ Step 11: Perform speech recognition with exceptional handling:<Br>
 •	A generic exception block captures any other unexpected errors.<Br>
 <H3>Program:</H3>
 
-Insert your code her
+```
+import speech_recognition as sr
+def record_audio():
+    r=sr.Recognizer()
+    r.energy_threshold = 6000
+    voicedata=''
+    try:
+        with sr.Microphone() as source:
+            audio=r.listen(source)
+            voicedata=r.recognize_google(audio,language='en-US')            
+    except sr.UnknownValueError:
+        print("Unable to Recognize Audio")
+    except sr.RequestError:
+        print("Unable to find the Resource")
+    return voicedata
+while True:
+	print(record_audio())
+	close=['stop','close','exit']
+	if record_audio() in close:
+		break
+```
 
 <H3> Output:</H3>
-Show the results here
+
+<img width="1239" height="222" alt="image" src="https://github.com/user-attachments/assets/893a6b9e-67fc-4ab9-aa87-cf46f8b9c16e" />
+
 
 <H3> Result:</H3>
+
+Thus, The implementation of speech recognition is executed successfully.
